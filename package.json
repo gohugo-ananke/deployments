@@ -1,0 +1,56 @@
+{
+  "name": "@gohugo-ananke/deployments",
+  "description": "A sample repo containing deployments for Ananke.",
+  "version": "0.0.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gohugo-ananke/deployments.git"
+  },
+  "author": "Patrick Kollitsch <davidsneighbourdev+gh@gmail.com>",
+  "bugs": {
+    "url": "https://github.com/gohugo-ananke/deployments/issues"
+  },
+  "homepage": "https://github.com/gohugo-ananke/deployments#readme",
+  "keywords": [
+    "gohugo",
+    "hugo",
+    "website"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "2.5.7",
+    "@dnbhq/biome-config": "0.2.3",
+    "@dnbhq/markdownlint-config": "0.2.11",
+    "@dnbhq/release-config": "1.1.3",
+    "@dnbhq/tsconfig": "0.1.6",
+    "@release-it/conventional-changelog": "12.0.0",
+    "lint-staged": "17.3.0",
+    "release-it": "21.0.1",
+    "simple-git-hooks": "2.13.1",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "check": "biome check . && npm run typecheck && npm run lint:markdown && npm run lint:actions",
+    "check:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "lint:actions": "zizmor .github",
+    "lint:fix": "biome lint --write .",
+    "lint:markdown": "markdownlint-cli2 --config ./node_modules/@dnbhq/markdownlint-config/.markdownlint-cli2.jsonc \"**/*.{md,mdx}\" \"!scratch/**\"",
+    "lint:markdown:fix": "markdownlint-cli2 --config ./node_modules/@dnbhq/markdownlint-config/.markdownlint-cli2.jsonc --fix \"**/*.{md,mdx}\" \"!scratch/**\"",
+    "prepare": "simple-git-hooks",
+    "release": "release-it --config .release-it.ts --ci",
+    "release:dry": "release-it --config .release-it.ts --dry-run",
+    "release:force": "release-it --config .release-it.ts --ci --no-increment",
+    "release:patch": "release-it --config .release-it.ts --ci --increment=patch",
+    "release:minor": "release-it --config .release-it.ts --ci --increment=minor",
+    "release:major": "release-it --config .release-it.ts --ci --increment=major",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "type": "module"
+}
