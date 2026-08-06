@@ -4,7 +4,23 @@ This file is the single source of truth for assistant instructions in this repos
 
 ## Repository Status
 
-This repository (`gohugo-ananke/deployments`) is currently an initial repository with no project code, build system, or architecture documented yet. When real content is added, update this file with the actual project layout, commands, deployment process, and maintenance workflow.
+This repository (`gohugo-ananke/deployments`) is a sample Hugo site used to demonstrate deploying the [gohugo-ananke/ananke](https://github.com/gohugo-ananke/ananke) theme to various hosting providers.
+
+## Project Layout
+
+- `content/_index.md` — the site's single homepage (Markdown kitchensink of headings, lists, tables, code blocks, footnotes, etc.), used to eyeball the theme's rendering.
+- `hugo.toml` — site configuration. The theme is installed as a Hugo Module (`github.com/gohugo-ananke/ananke/v2`), not vendored or a submodule.
+- `go.mod` / `go.sum` — track the Hugo Module dependency (the theme).
+
+## Build Commands
+
+- `hugo mod tidy` — sync module requirements after changing `hugo.toml`'s `[module.imports]`.
+- `hugo --minify` — build the site into `public/` (gitignored).
+- `hugo server -D` — local dev server with drafts.
+
+**Hugo version requirement:** the `gohugo-ananke/ananke` theme requires Hugo **v0.160.0 or newer**. The system-wide `hugo` on this machine (managed by `~/github.com/davidsneighbour/hugov`, symlinked at `/usr/local/bin/hugo`) may be pinned to an older version. If `hugo --minify` fails with a module-compatibility warning or the theme's templates error out, download a newer version with `hugov --download <version>` (from `~/github.com/davidsneighbour/hugov`) and invoke that binary directly from its `executables/` directory — linking it system-wide via `hugov --link`/`--update` requires interactive `sudo` and won't work in a non-interactive shell.
+
+**Front matter dates must not be in the future** relative to the build machine's UTC clock, or Hugo silently drops the page's HTML output (RSS/other outputs may still render, making this easy to miss). This is a common trap when the assistant's stated "current date" differs from the actual system clock.
 
 ## Branching
 
