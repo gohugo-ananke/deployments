@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Pages settings deployed site URL</title>
+  <desc id="desc">Screenshot-style diagram of the GitHub Pages settings after a successful deployment, showing the live site URL.</desc>
+  <rect width="1280" height="760" fill="#f6f8fa"/>
+  <rect width="1280" height="64" fill="#24292f"/>
+  <circle cx="34" cy="32" r="16" fill="#fff"/>
+  <text x="66" y="39" fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="700">gohugo-ananke / deployments</text>
+  <text x="40" y="112" fill="#24292f" font-family="Arial, sans-serif" font-size="28" font-weight="700">Settings</text>
+  <rect x="40" y="148" width="230" height="520" rx="8" fill="#fff" stroke="#d0d7de"/>
+  <text x="64" y="192" fill="#57606a" font-family="Arial, sans-serif" font-size="16">General</text>
+  <text x="64" y="232" fill="#57606a" font-family="Arial, sans-serif" font-size="16">Collaborators</text>
+  <rect x="56" y="258" width="198" height="42" rx="6" fill="#ddf4ff"/>
+  <rect x="56" y="258" width="4" height="42" rx="2" fill="#0969da"/>
+  <text x="64" y="284" fill="#0969da" font-family="Arial, sans-serif" font-size="16" font-weight="700">Pages</text>
+  <text x="64" y="334" fill="#57606a" font-family="Arial, sans-serif" font-size="16">Actions</text>
+  <text x="64" y="374" fill="#57606a" font-family="Arial, sans-serif" font-size="16">Environments</text>
+  <rect x="310" y="148" width="880" height="460" rx="8" fill="#fff" stroke="#d0d7de"/>
+  <text x="342" y="198" fill="#24292f" font-family="Arial, sans-serif" font-size="24" font-weight="700">GitHub Pages</text>
+  <rect x="342" y="232" width="784" height="74" rx="8" fill="#dafbe1" stroke="#2da44e"/>
+  <circle cx="374" cy="269" r="13" fill="#2da44e"/>
+  <path d="M367 269l5 5 10-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="406" y="263" fill="#116329" font-family="Arial, sans-serif" font-size="16" font-weight="700">Your site is live at:</text>
+  <text x="406" y="288" fill="#0969da" font-family="Arial, sans-serif" font-size="16" text-decoration="underline">https://gohugo-ananke.github.io/deployments/</text>
+  <line x1="342" x2="1158" y1="344" y2="344" stroke="#d8dee4"/>
+  <text x="342" y="390" fill="#24292f" font-family="Arial, sans-serif" font-size="20" font-weight="700">Build and deployment</text>
+  <text x="342" y="434" fill="#24292f" font-family="Arial, sans-serif" font-size="16" font-weight="700">Source</text>
+  <rect x="342" y="454" width="310" height="44" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="362" y="482" fill="#24292f" font-family="Arial, sans-serif" font-size="16">GitHub Actions</text>
+  <path d="M624 472l8 8 8-8z" fill="#57606a"/>
+  <text x="342" y="548" fill="#57606a" font-family="Arial, sans-serif" font-size="16">Future pushes to main trigger the deployment workflow.</text>
+</svg>
