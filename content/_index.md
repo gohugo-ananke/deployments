@@ -22,11 +22,11 @@ Here is a paragraph with *italic text*, **bold text**, ***bold italic text***, `
 
 An unordered list:
 
-- First item
-- Second item
-  - Nested item A
-  - Nested item B
-- Third item
+* First item
+* Second item
+  * Nested item A
+  * Nested item B
+* Third item
 
 An ordered list:
 
@@ -37,9 +37,9 @@ An ordered list:
 
 A task list:
 
-- [x] Scaffold the site
-- [x] Add the Ananke theme module
-- [ ] Deploy to production
+* [x] Scaffold the site
+* [x] Add the Ananke theme module
+* [ ] Deploy to production
 
 ## Blockquote
 
@@ -57,7 +57,7 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Deployed with Ananke!")
+    fmt.Println("Deployed with Ananke!")
 }
 ```
 
@@ -71,12 +71,12 @@ hugo --minify
 
 ## Table
 
-| Provider     | Build Command   | Output Directory |
-|--------------|------------------|-------------------|
-| Netlify      | `hugo --minify`  | `public`          |
-| Vercel       | `hugo --minify`  | `public`          |
-| Cloudflare Pages | `hugo --minify` | `public`        |
-| GitHub Pages | `hugo --minify`  | `public`          |
+| Provider | Build Command | Output Directory |
+| -------------- | ------------------ | ------------------- |
+| Netlify | `hugo --minify` | `public` |
+| Vercel | `hugo --minify` | `public` |
+| Cloudflare Pages | `hugo --minify` | `public` |
+| GitHub Pages | `hugo --minify` | `public` |
 
 ## Image
 
