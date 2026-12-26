@@ -25,7 +25,7 @@ The skills are in `.agents/skills/`. `.claude/skills` is a link to this folder.
 
 ## Project layout
 
-* `content/` — the examples. English is the default language; `.de.md` and `.he.md` files are translations.
+* `content/` — the examples. English is the default language; `.de.md` and `.ar.md` files are translations.
 * `hugo.toml` — the site configuration, with the menus and languages. The theme is a Hugo Module (`github.com/gohugo-ananke/ananke/v2`), not vendored or a submodule.
 * `config/github/hugo.toml` — the image cache for the GitHub Pages workflow.
 * `archetypes/` — the front matter for `hugo new content`.

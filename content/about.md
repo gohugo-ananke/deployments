@@ -7,7 +7,7 @@ toc: true
 
 This page is directly below the content folder. It uses the template for the type `page`, which has no date, share links, or author.
 
-**Expected result:** the table of contents is beside the text on wide screens. The header has links to the German and Hebrew versions.
+**Expected result:** the table of contents is beside the text on wide screens. The header has links to the German and Arabic versions.
 
 ## Why this site exists
 

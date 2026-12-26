@@ -78,7 +78,7 @@ test("every example says what the reader should see", () => {
     const body = source.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
     // A list page without text shows only its cards.
     if (/_index(\.\w+)?\.md$/.test(file) && body === "") return false;
-    return !/^\*\*(Expected result|Erwartetes Ergebnis|תוצאה צפויה):\*\*/m.test(
+    return !/^\*\*(Expected result|Erwartetes Ergebnis|النتيجة المتوقعة):\*\*/m.test(
       body,
     );
   });

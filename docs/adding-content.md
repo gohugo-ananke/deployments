@@ -69,4 +69,4 @@ In Markdown, use an image from `assets/` (`/images/name.jpg`) or from the folder
 
 ## Add a translation
 
-Add the language to the file name: `about.md` becomes `about.de.md` or `about.he.md`. The languages are English, German, and Hebrew. Hebrew tests the layout from right to left.
+Add the language to the file name: `about.md` becomes `about.de.md` or `about.ar.md`. The languages are English, German, and Arabic. Arabic tests the layout from right to left.

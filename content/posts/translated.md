@@ -5,4 +5,4 @@ tags: [languages]
 categories: [Content]
 ---
 
-**Expected result:** the header has links to the German and Hebrew versions of this post.
+**Expected result:** the header has links to the German and Arabic versions of this post.

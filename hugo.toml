@@ -53,7 +53,7 @@ label = "the RSS feed"
 [params.ananke.social.share]
 networks = ["email", "bluesky", "linkedin", "reddit"]
 
-# Languages: German has its own values for some site options, and Hebrew
+# Languages: German has its own values for some site options, and Arabic
 # tests the right-to-left layout.
 [languages.en]
 label = "English"
@@ -71,12 +71,14 @@ read_more_copy = "Ganzen Beitrag lesen"
 reading_speed = 50
 show_reading_time = true
 
-[languages.he]
-label = "עברית"
-locale = "he-IL"
+[languages.ar]
+label = "العربية"
+locale = "ar"
 direction = "rtl"
 weight = 3
-title = "אתר הבדיקה של Ananke"
+title = "موقع اختبار Ananke"
+[languages.ar.params]
+date_format = ":date_long"
 
 # English main menu:
 #   Posts      parent with a page
@@ -214,12 +216,12 @@ name = "Über uns"
 pageRef = "/about"
 weight = 20
 
-[[languages.he.menus.main]]
-name = "רשומות"
+[[languages.ar.menus.main]]
+name = "المقالات"
 pageRef = "/posts"
 weight = 10
 
-[[languages.he.menus.main]]
-name = "אודות"
+[[languages.ar.menus.main]]
+name = "حول الموقع"
 pageRef = "/about"
 weight = 20

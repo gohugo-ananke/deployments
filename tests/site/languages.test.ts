@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { page, text } from "../support/pages.ts";
+import { themeDirectory } from "../support/theme.ts";
 
 const languages = (path: string) => {
   const $ = page(path);
@@ -12,10 +15,10 @@ const languages = (path: string) => {
 test("translated pages link to each other", () => {
   const de = ["de-DE", "Deutsch"];
   const en = ["en-GB", "English"];
-  const he = ["he-IL", "עברית"];
-  assert.deepEqual(languages("/about/"), [de, he]);
-  assert.deepEqual(languages("/de/about/"), [en, he]);
-  assert.deepEqual(languages("/he/posts/translated/"), [en, de]);
+  const ar = ["ar", "العربية"];
+  assert.deepEqual(languages("/about/"), [de, ar]);
+  assert.deepEqual(languages("/de/about/"), [en, ar]);
+  assert.deepEqual(languages("/ar/posts/translated/"), [en, de]);
 });
 
 test("a page without translations has no language links", () => {
@@ -43,8 +46,17 @@ test("German uses its own date format and reading speed", () => {
   );
 });
 
-test("Hebrew pages go from right to left", () => {
-  assert.equal(page("/he/")("html").attr("dir"), "rtl");
-  assert.equal(page("/he/")("html").attr("lang"), "he-IL");
+test("Arabic pages go from right to left", () => {
+  assert.equal(page("/ar/")("html").attr("dir"), "rtl");
+  assert.equal(page("/ar/")("html").attr("lang"), "ar");
   assert.equal(page("/")("html").attr("dir"), undefined);
+});
+
+test("Arabic uses the Arabic texts of the theme", () => {
+  // Ananke v2.28.0 has no Arabic texts, so Hugo shows the English ones. Remove
+  // the English value when go.mod has a release with i18n/ar.toml.
+  const translated = existsSync(join(themeDirectory(), "i18n", "ar.toml"));
+  const cards = text(page("/ar/posts/")("main").text());
+  assert.match(cards, translated ? /قراءة المزيد/ : /read more/);
+  assert.match(cards, /15 يوليو 2026/);
 });
