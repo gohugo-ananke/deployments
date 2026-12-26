@@ -1,0 +1,32 @@
+# Site options with a value that differs from the published site.
+[params]
+site_logo = "images/cover.svg"
+date_format = "2006-01-02"
+read_more_copy = "Open the page"
+
+[params.ananke]
+show_recent_posts = false
+show_categories = false
+copy_code = false
+
+[params.ananke.home]
+content_alignment = "left"
+
+[params.ananke.pages]
+show_section_title = false
+show_list_images = true
+show_title_below_image = false
+
+[params.ananke.navigation]
+submenu_mode = "click"
+
+[params.ananke.social.share]
+icons = false
+
+[params.ananke.shortcodes.edit_page]
+branch = "development"
+content_dir = "site/content"
+target = false
+
+[params.ananke.shortcodes.since]
+target = false

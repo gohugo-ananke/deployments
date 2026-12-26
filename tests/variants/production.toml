@@ -1,0 +1,11 @@
+# Features that Hugo or the theme uses only in production, and services that
+# need an account. The browser tests do not open this build.
+[params]
+commentoEnable = true
+commentoPath = "https://comments.example.org/commento.js"
+
+[services.googleAnalytics]
+id = "G-EXAMPLE"
+
+[services.disqus]
+shortname = "example"

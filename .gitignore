@@ -9,3 +9,6 @@ hugo_stats.json
 
 # Node packages
 node_modules
+
+# Output of the tests
+/tests/.output/

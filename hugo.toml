@@ -1,20 +1,225 @@
-baseURL = "https://example.org/"
-locale = "en-US"
-title = "Ananke Deployments Sample"
-theme = ["github.com/gohugo-ananke/ananke/v2"]
+# Configuration of the test site. Use only options of Hugo and of the theme.
+# Do not add styling here: no custom_css, and no options that take CSS classes.
+# tests/site/rules.test.ts enforces this. See docs/adding-content.md.
+baseURL = "https://gohugo-ananke.github.io/deployments/"
+title = "Ananke test site"
+copyright = "Ananke contributors"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
 
-[services.googleAnalytics]
-  id = ''
-
-[params]
-  description = "A sample Hugo site used to demonstrate deploying the gohugo-ananke theme across various hosting providers."
-  author = "Ananke Deployments"
+[pagination]
+pagerSize = 6
 
 [module]
-  [[module.imports]]
-    path = "github.com/gohugo-ananke/ananke/v2"
+[[module.imports]]
+path = "github.com/gohugo-ananke/ananke/v2"
 
-[[menu.main]]
-  name = "Home"
-  url = "/"
-  weight = 1
+# Links and images in Markdown must also work below a path, for example
+# /deployments/ on GitHub Pages.
+[markup.goldmark.renderHooks.link]
+useEmbedded = "fallback"
+[markup.goldmark.renderHooks.image]
+useEmbedded = "fallback"
+
+[params]
+description = "Examples of every feature of the Ananke theme for Hugo, for tests of each theme release."
+author = "Ananke contributors"
+favicon = "favicon.ico" # without a slash, so that it works below a path
+images = ["images/cover.svg"]
+mainSections = ["posts"]
+recent_posts_number = 4
+
+[params.ananke.footer]
+# `npm run theme:upgrade` updates the version in this text.
+text = "Built with [Ananke v2.28.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.28.0)."
+
+[params.ananke.shortcodes.edit_page]
+repo_url = "https://github.com/gohugo-ananke/deployments"
+
+[params.ananke.shortcodes.since]
+repo_url = "https://github.com/gohugo-ananke/ananke/releases/tag/v%s"
+
+[params.ananke.social.follow]
+networks = ["github", "rss"]
+
+[params.ananke.social.github]
+username = "gohugo-ananke"
+rel = "me"
+
+[params.ananke.social.rss]
+profilelink = "https://gohugo-ananke.github.io/deployments/index.xml"
+label = "the RSS feed"
+
+[params.ananke.social.share]
+networks = ["email", "bluesky", "linkedin", "reddit"]
+
+# Languages: German has its own values for some site options, and Hebrew
+# tests the right-to-left layout.
+[languages.en]
+label = "English"
+locale = "en-GB"
+weight = 1
+
+[languages.de]
+label = "Deutsch"
+locale = "de-DE"
+weight = 2
+title = "Ananke-Testseite"
+[languages.de.params]
+date_format = ":date_long"
+read_more_copy = "Ganzen Beitrag lesen"
+reading_speed = 50
+show_reading_time = true
+
+[languages.he]
+label = "עברית"
+locale = "he-IL"
+direction = "rtl"
+weight = 3
+title = "אתר הבדיקה של Ananke"
+
+# English main menu:
+#   Posts      parent with a page
+#   Features   parent without a page, with a third level below Lists
+#   Navigation parent with a page
+#   About      entry without children
+[[languages.en.menus.main]]
+name = "Posts"
+identifier = "posts"
+pageRef = "/posts"
+weight = 10
+
+[[languages.en.menus.main]]
+name = "Tags"
+parent = "posts"
+pageRef = "/tags"
+weight = 10
+
+[[languages.en.menus.main]]
+name = "Categories"
+parent = "posts"
+pageRef = "/categories"
+weight = 20
+
+[[languages.en.menus.main]]
+name = "Features"
+identifier = "features"
+weight = 20
+
+[[languages.en.menus.main]]
+name = "Markdown"
+parent = "features"
+pageRef = "/markdown"
+weight = 10
+
+[[languages.en.menus.main]]
+name = "Shortcodes"
+parent = "features"
+pageRef = "/shortcodes"
+weight = 20
+
+[[languages.en.menus.main]]
+name = "Page headers"
+parent = "features"
+pageRef = "/headers"
+weight = 30
+
+[[languages.en.menus.main]]
+name = "Page options"
+parent = "features"
+pageRef = "/page-options"
+weight = 40
+
+[[languages.en.menus.main]]
+name = "Lists"
+identifier = "lists"
+parent = "features"
+pageRef = "/lists"
+weight = 50
+
+[[languages.en.menus.main]]
+name = "Image cards"
+parent = "lists"
+pageRef = "/lists/image-cards"
+weight = 10
+
+[[languages.en.menus.main]]
+name = "Plain cards"
+parent = "lists"
+pageRef = "/lists/plain-cards"
+weight = 20
+
+[[languages.en.menus.main]]
+name = "Post type"
+parent = "features"
+pageRef = "/post-type"
+weight = 60
+
+[[languages.en.menus.main]]
+name = "Navigation"
+identifier = "navigation"
+pageRef = "/navigation"
+weight = 30
+
+[[languages.en.menus.main]]
+name = "Split"
+parent = "navigation"
+pageRef = "/navigation/split"
+weight = 10
+
+[[languages.en.menus.main]]
+name = "Hover"
+parent = "navigation"
+pageRef = "/navigation/hover"
+weight = 20
+
+[[languages.en.menus.main]]
+name = "Click"
+parent = "navigation"
+pageRef = "/navigation/click"
+weight = 30
+
+[[languages.en.menus.main]]
+name = "Top level only"
+parent = "navigation"
+pageRef = "/navigation/toplevel"
+weight = 40
+
+[[languages.en.menus.main]]
+name = "About"
+pageRef = "/about"
+weight = 40
+
+[[languages.en.menus.footer]]
+name = "More:"
+weight = 10
+
+[[languages.en.menus.footer]]
+name = "About"
+pageRef = "/about"
+weight = 20
+
+[[languages.en.menus.footer]]
+name = "Theme documentation"
+url = "https://gohugo-ananke.github.io/documentation/"
+weight = 30
+
+[[languages.de.menus.main]]
+name = "Beiträge"
+pageRef = "/posts"
+weight = 10
+
+[[languages.de.menus.main]]
+name = "Über uns"
+pageRef = "/about"
+weight = 20
+
+[[languages.he.menus.main]]
+name = "רשומות"
+pageRef = "/posts"
+weight = 10
+
+[[languages.he.menus.main]]
+name = "אודות"
+pageRef = "/about"
+weight = 20

@@ -1,0 +1,142 @@
+# Catalogue of theme features. tests/site/features.test.ts compares it with the
+# installed theme: a feature without an entry, or an entry without a feature,
+# fails the test.
+#
+# Each entry has one of these forms:
+#
+#   example: /path/        the page of the site that shows the feature
+#   test: tests/...        the file that checks the result
+#
+#   variant: name          the build from tests/variants/name.toml, for options
+#   test: tests/...        that can have only one value in a site
+#
+#   excluded: reason       a feature that this site must not use
+
+params:
+  # Homepage
+  ananke.show_recent_posts: { variant: options, test: tests/site/home.test.ts }
+  ananke.home.content_alignment: { variant: options, test: tests/site/home.test.ts }
+  ananke.home.order_by: { example: /, test: tests/site/home.test.ts }
+  ananke.home.order_direction: { example: /, test: tests/site/home.test.ts }
+  recent_posts_number: { example: /, test: tests/site/home.test.ts }
+  mainSections: { example: /, test: tests/site/home.test.ts }
+
+  # Dates, lists, and cards
+  ananke.pages.show_date: { example: /page-options/no-date/, test: tests/site/page-options.test.ts }
+  ananke.pages.show_single_date: { example: /page-options/date-only-on-card/, test: tests/site/page-options.test.ts }
+  ananke.pages.show_summary_date: { example: /page-options/date-only-on-page/, test: tests/site/page-options.test.ts }
+  ananke.pages.show_lastmod: { example: /page-options/modification-date/, test: tests/site/page-options.test.ts }
+  ananke.pages.show_section_title: { example: /lists/plain-cards/, test: tests/site/lists.test.ts }
+  ananke.pages.show_list_images: { example: /lists/image-cards/, test: tests/site/lists.test.ts }
+  date_format: { example: /de/posts/translated/, test: tests/site/languages.test.ts }
+  read_more_copy: { example: /page-options/read-more-text/, test: tests/site/page-options.test.ts }
+
+  # Header and navigation
+  ananke.pages.show_title_below_image: { example: /headers/title-once/, test: tests/site/headers.test.ts }
+  ananke.header.content: { example: /headers/description-first/, test: tests/site/headers.test.ts }
+  ananke.header.navigation: { example: /headers/other-navigation-layout/, test: tests/site/headers.test.ts }
+  ananke.navigation.submenu_mode: { example: /navigation/, test: tests/site/navigation.test.ts }
+  ananke.responsive_image_widths: { example: /headers/fewer-image-sizes/, test: tests/site/headers.test.ts }
+  featured_image: { example: /headers/asset-image/, test: tests/site/headers.test.ts }
+  featured_image_credit: { example: /headers/image-credit/, test: tests/site/headers.test.ts }
+  images: { example: /headers/images-list/, test: tests/site/headers.test.ts }
+  omit_header_text: { example: /headers/hidden-text/, test: tests/site/headers.test.ts }
+  site_logo: { variant: options, test: tests/site/navigation.test.ts }
+
+  # Page options
+  ananke.copy_code: { variant: options, test: tests/site/markdown.test.ts }
+  ananke.show_categories: { variant: options, test: tests/site/lists.test.ts }
+  ananke.section_link: { example: /page-options/section-link/, test: tests/site/page-options.test.ts }
+  ananke.footer.text: { example: /page-options/footer-text/, test: tests/site/page-options.test.ts }
+  author: { example: /posts/several-authors/, test: tests/site/page-options.test.ts }
+  canonicalUrl: { example: /page-options/canonical-address/, test: tests/site/page-options.test.ts }
+  private: { example: /page-options/private/, test: tests/site/production.test.ts }
+  show_reading_time: { example: /page-options/reading-time/, test: tests/site/page-options.test.ts }
+  reading_speed: { example: /de/posts/translated/, test: tests/site/languages.test.ts }
+  toc: { example: /page-options/table-of-contents/, test: tests/site/page-options.test.ts }
+  description: { example: /, test: tests/site/home.test.ts }
+  favicon: { example: /, test: tests/site/home.test.ts }
+
+  # Social links
+  ananke.social.follow.networks: { variant: networks, test: tests/site/social.test.ts }
+  ananke.social.share.networks: { variant: networks, test: tests/site/social.test.ts }
+  ananke.social.networks: { variant: networks, test: tests/site/social.test.ts }
+  ananke.social.share.icons: { variant: options, test: tests/site/social.test.ts }
+  ananke.social.share.sharetext: { variant: networks, test: tests/site/social.test.ts }
+  ananke.social.share.disable_share: { variant: sharing-off, test: tests/site/social.test.ts }
+  disable_share: { example: /page-options/no-share-links/, test: tests/site/social.test.ts }
+
+  # Shortcodes
+  ananke.shortcodes.edit_page.repo_url: { example: /shortcodes/edit-page/, test: tests/site/shortcodes.test.ts }
+  ananke.shortcodes.edit_page.branch: { variant: options, test: tests/site/shortcodes.test.ts }
+  ananke.shortcodes.edit_page.content_dir: { variant: options, test: tests/site/shortcodes.test.ts }
+  ananke.shortcodes.edit_page.target: { variant: options, test: tests/site/shortcodes.test.ts }
+  ananke.shortcodes.since.repo_url: { example: /shortcodes/since/, test: tests/site/shortcodes.test.ts }
+  ananke.shortcodes.since.target: { variant: options, test: tests/site/shortcodes.test.ts }
+  since: { example: /shortcodes/since/, test: tests/site/shortcodes.test.ts }
+
+  # Comments
+  commentoEnable: { variant: production, test: tests/site/production.test.ts }
+  commentoPath: { variant: production, test: tests/site/production.test.ts }
+
+  # Not allowed: individual styling
+  ananke.custom_css: { excluded: Adds individual CSS. }
+  ananke.navigation.classes.nav: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.inner: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.brand: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.toggle: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.group: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.panel: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.menu: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.item: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.link: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.submenu_toggle: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.submenu: { excluded: Sets CSS classes. }
+  ananke.navigation.classes.submenu_link: { excluded: Sets CSS classes. }
+  background_color_class: { excluded: Sets CSS classes. }
+  body_classes: { excluded: Sets CSS classes. }
+  cover_dimming_class: { excluded: Sets CSS classes. }
+  featured_image_class: { excluded: Sets CSS classes. }
+  header_section_class: { excluded: Sets CSS classes. }
+  header_text_color: { excluded: Sets CSS classes. }
+  post_content_classes: { excluded: Sets CSS classes. }
+  text_color: { excluded: Sets CSS classes. }
+  ananke.social.icon_path: { excluded: Needs individual icon files. }
+
+  # Not useful here
+  custom_css: { excluded: Deprecated name of ananke.custom_css. }
+  ananke.hooks.verbosity: { excluded: Changes only the messages of the build. }
+  ananke.hooks.disable_messages: { excluded: Changes only the messages of the build. }
+
+shortcodes:
+  callout: { example: /shortcodes/callout/, test: tests/site/shortcodes.test.ts }
+  edit-page: { example: /shortcodes/edit-page/, test: tests/site/shortcodes.test.ts }
+  form-contact: { example: /shortcodes/contact-form/, test: tests/site/shortcodes.test.ts }
+  page-index: { example: /shortcodes/page-index/, test: tests/site/shortcodes.test.ts }
+  since: { example: /shortcodes/since/, test: tests/site/shortcodes.test.ts }
+
+render_hooks:
+  render-blockquote: { example: /markdown/quotes-and-alerts/, test: tests/site/markdown.test.ts }
+  render-codeblock: { example: /markdown/code/, test: tests/site/markdown.test.ts }
+
+header_components:
+  title: { example: /headers/description-first/, test: tests/site/headers.test.ts }
+  description: { example: /headers/description-first/, test: tests/site/headers.test.ts }
+  languages: { example: /about/, test: tests/site/languages.test.ts }
+  logo: { example: /headers/other-navigation-layout/, test: tests/site/headers.test.ts }
+  menu: { example: /headers/other-navigation-layout/, test: tests/site/headers.test.ts }
+  social: { example: /headers/other-navigation-layout/, test: tests/site/headers.test.ts }
+
+templates:
+  404.html: { example: /404.html, test: tests/site/lists.test.ts }
+  baseof.html: { example: /, test: tests/site/all-pages.test.ts }
+  home.html: { example: /, test: tests/site/home.test.ts }
+  list.html: { example: /posts/, test: tests/site/lists.test.ts }
+  page/single.html: { example: /about/, test: tests/site/page-options.test.ts }
+  post/list.html: { example: /post-type/, test: tests/site/lists.test.ts }
+  post/summary.html: { example: /post-type/, test: tests/site/lists.test.ts }
+  robots.txt: { example: /robots.txt, test: tests/site/production.test.ts }
+  single.html: { example: /posts/one-author/, test: tests/site/page-options.test.ts }
+  summary-with-image.html: { example: /lists/image-cards/, test: tests/site/lists.test.ts }
+  summary.html: { example: /page-options/, test: tests/site/page-options.test.ts }
+  taxonomy.html: { example: /tags/, test: tests/site/lists.test.ts }

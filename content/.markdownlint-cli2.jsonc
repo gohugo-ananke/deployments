@@ -1,0 +1,13 @@
+{
+  "config": {
+    // Hugo resolves links such as /markdown and /images/name.jpg.
+    // tests/site/all-pages.test.ts checks the targets.
+    "relative-links": false,
+    // Consecutive alerts are separate blockquotes.
+    "MD028": false,
+    // Automatic links are one of the examples.
+    "MD054": false,
+    // Shortcodes have addresses in their parameters.
+    "MD034": false
+  }
+}

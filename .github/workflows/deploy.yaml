@@ -19,7 +19,7 @@ jobs:
       # Define tool versions
       DART_SASS_VERSION: 1.101.0
       GO_VERSION: 1.26.4
-      HUGO_VERSION: 0.164.0
+      HUGO_VERSION: 0.173.1
       NODE_VERSION: 24.18.0
 
       # Set the build time zone
@@ -111,6 +111,13 @@ jobs:
           key: hugo-${{ github.run_id }}
           restore-keys: hugo-
 
+      # The deployment stops here if a feature of the theme does not work.
+      - name: Test
+        run: |
+          npx playwright install --with-deps chromium
+          npm test
+          npx playwright test
+
       - name: Build
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
@@ -135,6 +142,8 @@ jobs:
           include-hidden-files: false
           path: ./public
   deploy:
+    # A manual run on another branch builds and tests, but does not deploy.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     needs: build
     permissions:

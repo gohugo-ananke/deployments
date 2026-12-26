@@ -1,0 +1,3 @@
+# The switch that hides all share links.
+[params.ananke.social.share]
+disable_share = true
