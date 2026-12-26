@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { test } from "node:test";
 import { page, text } from "../support/pages.ts";
-import { themeDirectory } from "../support/theme.ts";
 
 const languages = (path: string) => {
   const $ = page(path);
@@ -53,10 +50,22 @@ test("Arabic pages go from right to left", () => {
 });
 
 test("Arabic uses the Arabic texts of the theme", () => {
-  // Ananke v2.28.0 has no Arabic texts, so Hugo shows the English ones. Remove
-  // the English value when go.mod has a release with i18n/ar.toml.
-  const translated = existsSync(join(themeDirectory(), "i18n", "ar.toml"));
   const cards = text(page("/ar/posts/")("main").text());
-  assert.match(cards, translated ? /قراءة المزيد/ : /read more/);
+  assert.match(cards, /قراءة المزيد/);
   assert.match(cards, /15 يوليو 2026/);
+  assert.equal(
+    text(page("/ar/404.html")("main h1").text()),
+    "هذه ليست الصفحة التي تبحث عنها",
+  );
+  assert.match(
+    page("/ar/")(".ananke-social-link").first().attr("title") ?? "",
+    /^المتابعة على /,
+  );
+});
+
+test("a theme text without a German translation is in English", () => {
+  assert.equal(
+    text(page("/de/404.html")("main h1").text()),
+    "This is not the page you were looking for",
+  );
 });

@@ -1,7 +1,7 @@
 {
   "name": "@gohugo-ananke/deployments",
   "description": "A test website with an example of every feature of the Ananke theme.",
-  "version": "2.28.0",
+  "version": "2.29.0",
   "license": "MIT",
   "repository": {
     "type": "git",

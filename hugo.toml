@@ -38,7 +38,7 @@ recent_posts_number = 4
 
 [params.ananke.footer]
 # `npm run theme:upgrade` updates the version in this text.
-text = "Built with [Ananke v2.28.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.28.0)."
+text = "Built with [Ananke v2.29.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.29.0)."
 
 [params.ananke.shortcodes.edit_page]
 repo_url = "https://github.com/gohugo-ananke/deployments"
