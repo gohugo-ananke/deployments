@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { output } from "../support/hugo.ts";
-import { page } from "../support/pages.ts";
+import { htmlFiles, page } from "../support/pages.ts";
 
 const robots = (path: string, build: string) =>
   page(path, build)("meta[name=robots]").attr("content");
@@ -20,7 +20,10 @@ test("search engines index only the public pages of a production build", () => {
 });
 
 test("search engines do not index the published test site", () => {
-  assert.equal(robots("/", "site"), "noindex, nofollow");
+  for (const path of htmlFiles()) {
+    assert.equal(robots(`/${path}`, "site"), "noindex, nofollow", path);
+  }
+  assert.ok(!existsSync(join(output, "site", "sitemap.xml")), "sitemap");
   assert.match(file("site", "robots.txt"), /Disallow: \//);
 });
 

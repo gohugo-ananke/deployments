@@ -1,5 +1,10 @@
 # Features that Hugo or the theme uses only in production, and services that
 # need an account. The browser tests do not open this build.
+# This build is never published. It permits indexing, to test that the theme does.
+[[cascade]]
+[cascade.params]
+private = false
+
 [params]
 commentoEnable = true
 commentoPath = "https://comments.example.org/commento.js"

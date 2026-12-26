@@ -58,6 +58,12 @@ Pages guidance for cached generated images.
 dir = ':cacheDir/images'
 ```
 
+## Search engines
+
+Search engines must not index this site. `hugo.toml` sets `private = true` for all pages, so each page has the meta element `noindex, nofollow`. The site has no sitemap. `tests/site/production.test.ts` checks this before each deployment.
+
+The `robots.txt` of this site is only an example of the theme feature: crawlers read only the file at the root of the domain, which belongs to another repository. Do not block `/deployments/` there, because crawlers must open a page to find `noindex`.
+
 ## Deployment procedure
 
 1. Confirm the repository Pages source is set to **GitHub Actions**.

@@ -6,6 +6,13 @@ title = "Ananke test site"
 copyright = "Ananke contributors"
 defaultContentLanguage = "en"
 enableRobotsTXT = true
+# Search engines must not index this site: no sitemap, and `private` sets
+# "noindex, nofollow" on every page, in each environment.
+disableKinds = ["sitemap"]
+
+[[cascade]]
+[cascade.params]
+private = true
 
 [pagination]
 pagerSize = 6
