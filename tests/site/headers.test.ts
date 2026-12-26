@@ -52,6 +52,8 @@ test("each example has one main heading, in the correct place", () => {
     ["title-once", "header"],
     ["title-once-without-image", "main"],
     ["hidden-text", "main"],
+    ["title-once-page-type", "header"],
+    ["description-only", "main"],
   ];
   for (const [name, expected] of place) {
     const $ = page(`/headers/${name}/`);
