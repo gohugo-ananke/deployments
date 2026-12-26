@@ -5,19 +5,44 @@ This file is the single source of truth for assistant instructions in this repos
 
 ## Repository status
 
-This repository (`gohugo-ananke/deployments`) is a sample Hugo site used to demonstrate deploying the [gohugo-ananke/ananke](https://github.com/gohugo-ananke/ananke) theme to various hosting providers.
+This repository (`gohugo-ananke/deployments`) is a test website with an example of every feature of the [gohugo-ananke/ananke](https://github.com/gohugo-ananke/ananke) theme. It uses the latest theme release as a Hugo Module, and it also demonstrates how to deploy the theme to hosting providers.
+
+## Rules for the site
+
+* Use only Markdown and options of Hugo and the theme. Do not add `layouts/`, `i18n/`, CSS, JavaScript, HTML in Markdown, or options that contain CSS or CSS classes. `tests/site/rules.test.ts` enforces this.
+* Each page shows one feature, and says what the reader should see (`**Expected result:**`).
+* Each theme feature has an entry in `tests/features.yaml` with an example and a test, or with a reason to exclude it.
+* The version in `package.json` is always the version of the theme in `go.mod`. Change both only with `npm run theme:upgrade`.
+
+Read `docs/adding-content.md` before you change content, `docs/testing.md` before you change tests, and `docs/upgrading-the-theme.md` before you change a version.
+
+## Skills
+
+The skills are in `.agents/skills/`. `.claude/skills` is a link to this folder.
+
+* `create-tests` — add or change examples and tests for theme features.
+* `upgrade-theme` — upgrade to a new theme release.
 
 ## Project layout
 
-* `content/_index.md` — the site's single homepage (Markdown kitchensink of headings, lists, tables, code blocks, footnotes, etc.), used to eyeball the theme's rendering.
-* `hugo.toml` — site configuration. The theme is installed as a Hugo Module (`github.com/gohugo-ananke/ananke/v2`), not vendored or a submodule.
-* `go.mod` / `go.sum` — track the Hugo Module dependency (the theme).
+* `content/` — the examples. English is the default language; `.de.md` and `.he.md` files are translations.
+* `hugo.toml` — the site configuration, with the menus and languages. The theme is a Hugo Module (`github.com/gohugo-ananke/ananke/v2`), not vendored or a submodule.
+* `config/github/hugo.toml` — the image cache for the GitHub Pages workflow.
+* `archetypes/` — the front matter for `hugo new content`.
+* `assets/`, `static/` — images and the favicon only.
+* `scripts/upgrade-theme.ts` — the theme upgrade.
+* `tests/` — see `docs/testing.md`.
+* `go.mod` / `go.sum` — the version of the theme.
 
-## Build commands
+## Commands
 
-* `hugo mod tidy` — sync module requirements after changing `hugo.toml`'s `[module.imports]`.
-* `hugo --minify` — build the site into `public/` (gitignored).
-* `hugo server -D` — local dev server with drafts.
+* `npm run dev` — local server.
+* `npm test` — build the site and its variants, and check the HTML.
+* `npm run test:browser` — check every page in Chromium, and the interactive features.
+* `npm run theme:check` / `npm run theme:upgrade` — compare or upgrade the theme version.
+* `npm run release` — create the tag and the GitHub release for the current version. Only with approval of the user.
+
+Hugo needs Go for each build, because the theme is a module.
 
 **Hugo version requirement:** the `gohugo-ananke/ananke` theme requires Hugo **v0.160.0 or newer**. The system-wide `hugo` on this machine (managed by `~/github.com/davidsneighbour/hugov`, symlinked at `/usr/local/bin/hugo`) may be pinned to an older version. If `hugo --minify` fails with a module-compatibility warning or the theme's templates error out, download a newer version with `hugov --download <version>` (from `~/github.com/davidsneighbour/hugov`) and invoke that binary directly from its `executables/` directory — linking it system-wide via `hugov --link`/`--update` requires interactive `sudo` and won't work in a non-interactive shell.
 
@@ -28,7 +53,7 @@ This repository (`gohugo-ananke/deployments`) is a sample Hugo site used to demo
 * `npm run check` — single entry point for all quality checks: `biome check .`, `tsc --noEmit` (`typecheck`), `lint:markdown`, and `lint:actions` (zizmor), in that order.
 * `npm run lint:actions` — runs [zizmor](https://docs.zizmor.sh/) against `.github` to audit GitHub Actions workflows for security issues (excessive permissions, unpinned action refs, template injection, credential persistence, etc.). zizmor is not an npm package; install it locally via `brew install zizmor`, `pipx install zizmor`, or `cargo install zizmor` before running this script or the pre-commit hook.
 * Git hooks are managed by `simple-git-hooks`; `npm install` runs the `prepare` script to install them. If a `postinstall`/`prepare` script gets skipped (e.g. by an `allowScripts`-style gate), run `npx simple-git-hooks` manually to (re)install the hooks.
-* The `pre-commit` hook runs `npx lint-staged`, which applies the relevant checks only to staged files, per `lint-staged.config.mjs`: `biome check --write` on all staged files, `tsc --noEmit` when a staged `.ts` file is present, `markdownlint-cli2` on staged Markdown, and `zizmor` on staged `.github` workflow files. Set `SKIP_SIMPLE_GIT_HOOKS=1` to bypass the hook when necessary.
+* The `pre-commit` hook runs `npx lint-staged`, which applies the relevant checks only to staged files, per `lintstaged.config.ts`: `biome check --write` on all staged files, `tsc --noEmit` when a staged `.ts` file is present, `markdownlint-cli2` on staged Markdown, and `zizmor` on staged `.github` workflow files. Set `SKIP_SIMPLE_GIT_HOOKS=1` to bypass the hook when necessary.
 
 ## Branching
 
